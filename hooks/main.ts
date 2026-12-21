@@ -1,3 +1,4 @@
+import { TIER_QUESTIONS, effortQuestions } from './questions'
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
@@ -43,33 +44,6 @@ complex: architecture or system design, large refactors across many files, subtl
 
 Task:
 `
-
-// 分類を Jev / Laya に任せるときの質問。haiku の CLASSIFIER_HINT と同じ基準
-const TIER_QUESTIONS: Questions = {
-  tier: {
-    type: 'choice',
-    instructions: 'How much reasoning does this coding-assistant task need?',
-    criteria: {
-      simple: 'a factual question, explaining a snippet, a typo or one-line fix, renaming, formatting, running a known command',
-      standard: 'implementing a feature in a few files, writing tests, ordinary debugging, a focused code review',
-      complex:
-        'architecture or system design, large refactors across many files, subtle concurrency or performance bugs, security analysis, ambiguous open-ended planning',
-    },
-  },
-}
-
-// effort の判定を Jev / Laya に任せるときの質問。haiku の EFFORT_HINT と同じ基準
-const effortQuestions = (model: string, standard: Effort): Questions => ({
-  effort: {
-    type: 'choice',
-    instructions: `Is the default reasoning effort (${standard} on ${model}) right for this coding-assistant task? Choose default unless the mismatch is obvious.`,
-    criteria: {
-      default: 'the default effort is right',
-      lower: 'obviously trivial work that needs almost no reasoning even for its category',
-      higher: 'obviously hard work that needs deeper reasoning than usual for its category',
-    },
-  },
-})
 
 const DECIDE_TOOL = 'mcp__shiotomo-mod__decide'
 const DECIDE_DESCRIPTION = `Hands a bounded judgment to a System-1 decision model (Laya, run locally, or TypeSafe's hosted Jev) and returns typed answers with calibrated probabilities, in milliseconds and at a tiny fraction of your own cost.

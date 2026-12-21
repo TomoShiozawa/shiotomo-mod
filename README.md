@@ -1,5 +1,48 @@
 # shiotomo-mod
 
+## Codex CLI で使う
+
+Node.js 24 とログイン済みの Codex CLI を用意し、作業対象の Git リポジトリから起動します。パスは clone 先に合わせてください。
+
+```sh
+node /path/to/shiotomo-mod/codex/cli.mjs
+```
+
+1 行ごとに入力し、終了は `/exit` です。引数に依頼文を渡すと 1 回だけ実行します。専用 CLI は `codex exec --json` の会話 ID を保持し、2 回目から `exec resume` にモデルを指定します。通常の Codex 画面や IDE のモデルは変わりません。実行権限は非対話の `codex exec` に従います。書き込みが必要な場合は自身の Codex のサンドボックス設定を確認してください。
+
+| ティア | 初期値 | 上書き用の環境変数 |
+| --- | --- | --- |
+| simple | gpt-6-luna | SHIOTOMO_SIMPLE |
+| standard | gpt-6-sol | SHIOTOMO_STANDARD |
+| complex | gpt-6.3-astra | SHIOTOMO_COMPLEX |
+
+手元の Codex CLI 0.179.0 のモデル一覧から選んだ初期値です。利用可能なモデルに合わせて変更してください。`SHIOTOMO_BIN` で Codex の実行ファイルを指定できます。
+
+- `/router` で状態を確認し、`/router auto|off|simple|standard|complex` のいずれかでモードを変更します。モードは Codex ホームの `shiotomo-mode` に保存します。off はモデル指定を省略します。
+- auto は既定で simple モデル（変更は `SHIOTOMO_CLASSIFIER`）を別の一時セッションで呼び出すため、追加の利用量が発生します。分類失敗時は standard を使います。6 文字未満の追加入力は前回のルートを継承します。5 往復以降は 1 段階の引き下げを抑えます。
+- `SHIOTOMO_BACKEND=laya` または `jev` を設定すると、分類と下記の `/decide` にそのサービスを使います。分類時に依頼の先頭 4,000 文字、判断時に指定データを送ります。Laya は `LAYA_URL`（既定は http://localhost:8000）、Jev は `JEV_API_KEY` と任意の `JEV_MODEL` を使います。分類失敗時は Codex に戻ります。
+- `SHIOTOMO_ANIMATION=cat` などで待機中のアニメーションを指定できます。既定は off です。
+
+### 通常の Codex から設定や判断を呼び出す
+
+任意で次のコマンドを clone 先で実行し、Codex を再起動します。
+
+```sh
+node codex/build.mjs
+codex plugin marketplace add ./dist/shiotomo
+codex plugin add shiotomo-mod@shiotomo
+```
+
+`$router /router`、`$router /router auto`、`$router /decide yesno 成功したか :: tests passed` のようにスキルを呼び出します。モード変更は専用 CLI の次回起動時に反映されます。Claude 用のテーマとステータスラインは Codex に反映されません。
+
+モデルからも判断を依頼する場合は、MCP サーバーを任意で登録できます。次はローカルの Laya を使う例です。Jev を使う場合はバックエンドを jev に変更し、Codex の MCP 設定で `env_vars = ["JEV_API_KEY"]` を指定して環境変数を引き継いでください。
+
+```sh
+codex mcp add shiotomo-mod --env SHIOTOMO_BACKEND=laya -- node /path/to/shiotomo-mod/codex/mcp.mjs
+```
+
+## Claude Code で使う
+
 Claude Code の mod。プロンプトごとにタスクの重さを分類し、そのターンを最適なモデルで実行します。effort は各モデルの既定に任せ、明らかに合わないときだけ変えます。
 
 

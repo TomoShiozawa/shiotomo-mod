@@ -1,0 +1,7 @@
+{
+  "name": "shiotomo-mod",
+  "version": "0.5.0",
+  "description": "Inspect and configure the shiotomo Codex CLI router and run Jev or Laya judgments.",
+  "skills": "./codex/skills/"
+}
+
