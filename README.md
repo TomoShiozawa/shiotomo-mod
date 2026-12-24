@@ -88,7 +88,7 @@ animation: off
 何もしなくても、`auto` モードで自動的に振り分けます。プロンプトを送るたびに、ステータスラインへ現在のルートが出ます。
 
 ```
-router: claude-sonnet-5-5 (standard, auto)
+router: claude-sonnet-5-6 (standard, auto)
 ```
 
 ### コマンド
@@ -209,7 +209,7 @@ settings ファイルに書く場合は、`pluginConfigs` にプラグイン名�
   "pluginConfigs": {
     "shiotomo-mod": {
       "options": {
-        "standardModel": "claude-sonnet-5-5"
+        "standardModel": "claude-sonnet-5-6"
       }
     }
   }

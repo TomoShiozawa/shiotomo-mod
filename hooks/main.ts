@@ -24,8 +24,8 @@ const LIGHT_EFFORT: Partial<Record<Weight, Effort>> = { simple: 'low', standard:
 const EFFORT_VERDICTS = ['default', 'lower', 'higher'] as const
 
 // モデルごとの既定の effort（https://platform.claude.com/docs/en/build-with-claude/effort）。
-// Opus 5.5 と Haiku 5.5 は medium、effort に対応するそれ以外のモデルは high
-const MEDIUM_DEFAULT = /claude-(opus-5-5|haiku-5-5)/
+// Opus 5.6 と Haiku 5.5 は medium、effort に対応するそれ以外のモデルは high
+const MEDIUM_DEFAULT = /claude-(opus-5-6|haiku-5-5)/
 // xhigh を受け付けないモデル。ここでは high から上げられない
 const NO_XHIGH = /claude-(sonnet-4-6|opus-4-6|opus-4-5)/
 
@@ -111,8 +111,8 @@ const EFFORTS: readonly Effort[] = ['low', 'medium', 'high', 'xhigh', 'max']
 
 const ALIASES: Record<string, string> = {
   haiku: 'claude-haiku-5-5',
-  sonnet: 'claude-sonnet-5-5',
-  opus: 'claude-opus-5-5',
+  sonnet: 'claude-sonnet-5-6',
+  opus: 'claude-opus-5-6',
 }
 
 // モデルの既定の effort。effort に対応しないモデルは undefined
